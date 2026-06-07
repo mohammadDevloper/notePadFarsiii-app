@@ -1,0 +1,39 @@
+<Window x:Class="ParsEdit.Views.GoToLineWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="رفتن به خط"
+        SizeToContent="Height"
+        Width="340"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/ParsEdit;component/Assets/icon.ico"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="InfoText" Grid.Row="0" Margin="0,0,0,6"/>
+
+        <TextBox x:Name="LineBox" Grid.Row="1" Margin="0,0,0,6"
+                 KeyDown="LineBox_KeyDown"/>
+
+        <TextBlock x:Name="ErrorText"
+                   Grid.Row="2"
+                   Margin="0,0,0,10"
+                   Foreground="#D33"
+                   TextWrapping="Wrap"
+                   Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Button Content="برو"    MinWidth="80" Margin="0,0,8,0"
+                    IsDefault="True" Click="Go_Click"/>
+            <Button Content="انصراف" MinWidth="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

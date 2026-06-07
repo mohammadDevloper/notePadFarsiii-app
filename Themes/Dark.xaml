@@ -1,0 +1,47 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="WindowBgColor">#FF1E1E1E</Color>
+    <Color x:Key="EditorBgColor">#FF252526</Color>
+    <Color x:Key="ForegroundColor">#FFE6E6E6</Color>
+    <Color x:Key="MutedColor">#FFA0A0A0</Color>
+    <Color x:Key="AccentColor">#FF3794FF</Color>
+    <Color x:Key="BorderColor">#FF3F3F46</Color>
+    <Color x:Key="StatusBgColor">#FF2D2D30</Color>
+    <Color x:Key="LineNumberColor">#FF858585</Color>
+
+    <SolidColorBrush x:Key="WindowBgBrush"  Color="{StaticResource WindowBgColor}"/>
+    <SolidColorBrush x:Key="EditorBgBrush"  Color="{StaticResource EditorBgColor}"/>
+    <SolidColorBrush x:Key="ForegroundBrush" Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="MutedBrush"     Color="{StaticResource MutedColor}"/>
+    <SolidColorBrush x:Key="AccentBrush"    Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="BorderBrush"    Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="StatusBgBrush"  Color="{StaticResource StatusBgColor}"/>
+    <SolidColorBrush x:Key="LineNumberBrush" Color="{StaticResource LineNumberColor}"/>
+
+    <!--
+        Override Windows system color brushes so native WPF chrome (menu popup
+        background, scrollbars, tooltips, group boxes) also follows Dark theme.
+        Without this the menu dropdown stays white with white inherited text
+        and becomes unreadable.
+    -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBarBrushKey}"        Color="{StaticResource WindowBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBrushKey}"           Color="{StaticResource StatusBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuTextBrushKey}"       Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}"        Color="{StaticResource StatusBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightBrushKey}"   Color="{StaticResource StatusBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlLightLightBrushKey}" Color="{StaticResource WindowBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}"    Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}"         Color="{StaticResource WindowBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}"     Color="{StaticResource ForegroundColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoBrushKey}"           Color="{StaticResource StatusBgColor}"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InfoTextBrushKey}"       Color="{StaticResource ForegroundColor}"/>
+    <Color x:Key="{x:Static SystemColors.MenuBarColorKey}">#FF1E1E1E</Color>
+    <Color x:Key="{x:Static SystemColors.MenuColorKey}">#FF2D2D30</Color>
+    <Color x:Key="{x:Static SystemColors.MenuTextColorKey}">#FFE6E6E6</Color>
+    <Color x:Key="{x:Static SystemColors.ControlColorKey}">#FF2D2D30</Color>
+    <Color x:Key="{x:Static SystemColors.ControlTextColorKey}">#FFE6E6E6</Color>
+    <Color x:Key="{x:Static SystemColors.WindowColorKey}">#FF1E1E1E</Color>
+    <Color x:Key="{x:Static SystemColors.WindowTextColorKey}">#FFE6E6E6</Color>
+
+</ResourceDictionary>

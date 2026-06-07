@@ -1,0 +1,117 @@
+<Window x:Class="ParsEdit.Views.ShortcutsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="میانبرهای صفحه‌کلید"
+        SizeToContent="Height"
+        Width="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/ParsEdit;component/Assets/icon.ico"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="ActionStyle">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="KeyStyle" BasedOn="{StaticResource ActionStyle}">
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="FlowDirection" Value="LeftToRight"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="میانبرهای صفحه‌کلید"
+                   FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+
+        <Border Grid.Row="1" Height="1" Margin="0,0,0,10"
+                Background="{DynamicResource BorderBrush}"/>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto" MinWidth="160"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="ایجاد فایل جدید"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Ctrl + N"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="باز کردن فایل"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Ctrl + O"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="ذخیره"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Ctrl + S"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="ذخیره به نام"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="Ctrl + Shift + S"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="بستن برگه"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="4" Grid.Column="1" Text="Ctrl + W"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="جستجو"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="5" Grid.Column="1" Text="Ctrl + F"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="جایگزینی"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="6" Grid.Column="1" Text="Ctrl + H"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="رفتن به خط"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="7" Grid.Column="1" Text="Ctrl + G"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="بزرگنمایی"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="8" Grid.Column="1" Text="Ctrl + +"
+                       Style="{StaticResource KeyStyle}"/>
+
+            <TextBlock Grid.Row="9" Grid.Column="0" Text="کوچک‌نمایی"
+                       Style="{StaticResource ActionStyle}"/>
+            <TextBlock Grid.Row="9" Grid.Column="1" Text="Ctrl + −"
+                       Style="{StaticResource KeyStyle}"/>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal"
+                    HorizontalAlignment="Left" Margin="0,18,0,0">
+            <Button Content="بستن" MinWidth="90" Padding="0,4"
+                    IsDefault="True" IsCancel="True"
+                    Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

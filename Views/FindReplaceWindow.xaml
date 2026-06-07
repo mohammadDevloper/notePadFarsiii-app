@@ -1,0 +1,70 @@
+<Window x:Class="ParsEdit.Views.FindReplaceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="جستجو و جایگزینی"
+        SizeToContent="Height"
+        Width="440"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/ParsEdit;component/Assets/icon.ico"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Search input -->
+        <TextBlock Text="جستجو:" Grid.Row="0" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <TextBox x:Name="FindBox" Grid.Row="0" Grid.Column="1"
+                 Margin="0,0,0,8"
+                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <!-- Replace input (only visible in replace mode) -->
+        <TextBlock Text="جایگزین با:" Grid.Row="1" Grid.Column="0"
+                   VerticalAlignment="Center" Margin="0,0,8,8"
+                   Visibility="{Binding IsReplaceMode, Converter={StaticResource BoolToVis}}"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
+                 Text="{Binding ReplaceText, UpdateSourceTrigger=PropertyChanged}"
+                 Visibility="{Binding IsReplaceMode, Converter={StaticResource BoolToVis}}"/>
+
+        <!-- Options -->
+        <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                  Content="حساس به بزرگ/کوچک" Margin="0,4,0,8"
+                  IsChecked="{Binding MatchCase}"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,8">
+            <Button Content="یافتن بعدی"    MinWidth="100" Margin="0,0,8,0"
+                    IsDefault="True"
+                    Command="{Binding FindNextCommand}"/>
+            <Button Content="یافتن قبلی"    MinWidth="100" Margin="0,0,8,0"
+                    Command="{Binding FindPreviousCommand}"/>
+            <Button Content="جایگزینی"      MinWidth="90"  Margin="0,0,8,0"
+                    Visibility="{Binding IsReplaceMode, Converter={StaticResource BoolToVis}}"
+                    Command="{Binding ReplaceCommand}"/>
+            <Button Content="جایگزینی همه"  MinWidth="110" Margin="0,0,8,0"
+                    Visibility="{Binding IsReplaceMode, Converter={StaticResource BoolToVis}}"
+                    Command="{Binding ReplaceAllCommand}"/>
+            <Button Content="بستن" MinWidth="80" IsCancel="True"/>
+        </StackPanel>
+
+        <!-- Status / error line -->
+        <TextBlock Grid.Row="4" Grid.ColumnSpan="2"
+                   Text="{Binding StatusText}"
+                   Foreground="{DynamicResource AccentBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,4,0,0"/>
+    </Grid>
+</Window>

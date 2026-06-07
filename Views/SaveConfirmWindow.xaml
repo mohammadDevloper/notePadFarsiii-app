@@ -1,0 +1,32 @@
+<Window x:Class="ParsEdit.Views.SaveConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="تغییرات ذخیره نشده"
+        SizeToContent="WidthAndHeight"
+        MinWidth="380"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Icon="pack://application:,,,/ParsEdit;component/Assets/icon.ico"
+        FlowDirection="RightToLeft"
+        Background="{DynamicResource WindowBgBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="MessageText"
+                   Grid.Row="0"
+                   TextWrapping="Wrap"
+                   MaxWidth="360"
+                   Margin="0,0,0,16"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left">
+            <Button Content="ذخیره"         MinWidth="90" Margin="0,0,8,0" IsDefault="True" Click="Save_Click"/>
+            <Button Content="ذخیره نکن"     MinWidth="90" Margin="0,0,8,0" Click="DontSave_Click"/>
+            <Button Content="انصراف"        MinWidth="90" IsCancel="True"  Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
